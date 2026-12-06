@@ -113,12 +113,12 @@ const BEE_COUNT = 6
 
 function createInitialSwarm(): BeeFlight[] {
   return [
-    { slot: 0, clientIdx: 0, direction: 'collect', progress: 0.08, speed: 0.28, wingPhase: 0.0 },
-    { slot: 1, clientIdx: 5, direction: 'distribute', progress: 0.25, speed: 0.26, wingPhase: 1.4 },
-    { slot: 2, clientIdx: 2, direction: 'collect', progress: 0.48, speed: 0.29, wingPhase: 2.8 },
-    { slot: 3, clientIdx: 7, direction: 'distribute', progress: 0.65, speed: 0.25, wingPhase: 4.1 },
-    { slot: 4, clientIdx: 4, direction: 'collect', progress: 0.82, speed: 0.27, wingPhase: 5.2 },
-    { slot: 5, clientIdx: 8, direction: 'distribute', progress: 0.36, speed: 0.26, wingPhase: 0.9 },
+    { slot: 0, clientIdx: 0, direction: 'collect', progress: 0.08, speed: 0.54, wingPhase: 0.0 },
+    { slot: 1, clientIdx: 5, direction: 'distribute', progress: 0.25, speed: 0.50, wingPhase: 1.4 },
+    { slot: 2, clientIdx: 2, direction: 'collect', progress: 0.48, speed: 0.58, wingPhase: 2.8 },
+    { slot: 3, clientIdx: 7, direction: 'distribute', progress: 0.65, speed: 0.48, wingPhase: 4.1 },
+    { slot: 4, clientIdx: 4, direction: 'collect', progress: 0.82, speed: 0.52, wingPhase: 5.2 },
+    { slot: 5, clientIdx: 8, direction: 'distribute', progress: 0.36, speed: 0.55, wingPhase: 0.9 },
   ]
 }
 
@@ -188,7 +188,7 @@ export function DockTopology({ lang }: { lang: Lang }) {
         clientIdx: idx,
         direction: flowModeRef.current === 'distribute' ? 'distribute' : 'collect',
         progress: 0.02,
-        speed: 0.36,
+        speed: 0.72,
         wingPhase: 0,
         priority: true,
       }
@@ -209,7 +209,7 @@ export function DockTopology({ lang }: { lang: Lang }) {
 
       // Decay hive arrival ripple
       if (!isPaused && hivePulseRef.current > 0) {
-        hivePulseRef.current = Math.max(0, hivePulseRef.current - dt * 1.45)
+        hivePulseRef.current = Math.max(0, hivePulseRef.current - dt * 2.1)
       }
       if (hiveRippleRef.current) {
         const p = hivePulseRef.current
@@ -221,7 +221,7 @@ export function DockTopology({ lang }: { lang: Lang }) {
       // Decay node arrival rings
       for (let i = 0; i < nodePulseValuesRef.current.length; i++) {
         if (!isPaused && nodePulseValuesRef.current[i] > 0) {
-          nodePulseValuesRef.current[i] = Math.max(0, nodePulseValuesRef.current[i] - dt * 1.6)
+          nodePulseValuesRef.current[i] = Math.max(0, nodePulseValuesRef.current[i] - dt * 2.3)
         }
         const el = nodePulseRefs.current[i]
         if (el) {
@@ -250,10 +250,10 @@ export function DockTopology({ lang }: { lang: Lang }) {
               if (mode === 'both' && bee.direction === 'collect') {
                 // Complete round-trip: distribute back out to the selected client
                 bee.direction = 'distribute'
-                bee.speed = 0.34
+                bee.speed = 0.68
               } else {
                 bee.priority = false
-                bee.speed = 0.27
+                bee.speed = 0.52
                 const nextIdx = (nextClientCursorRef.current++) % ALL_POSITIONS.length
                 bee.clientIdx = nextIdx
                 bee.direction =
@@ -289,7 +289,7 @@ export function DockTopology({ lang }: { lang: Lang }) {
         const angleDeg = (Math.atan2(tan.dy * dirSign, tan.dx * dirSign) * 180) / Math.PI
 
         // Subtle organic flight bob perpendicular to curve
-        const bob = Math.sin(now * 0.009 + bee.wingPhase * 2) * 1.4
+        const bob = Math.sin(now * 0.014 + bee.wingPhase * 2) * 1.4
         const groupEl = beeGroupRefs.current[i]
         if (groupEl) {
           const edgeFade = Math.min(bee.progress * 10, (1 - bee.progress) * 10, 1)
@@ -301,7 +301,7 @@ export function DockTopology({ lang }: { lang: Lang }) {
         }
 
         // High-frequency wing flutter
-        const flap = 0.45 + 0.55 * Math.abs(Math.sin(now * 0.042 + bee.wingPhase))
+        const flap = 0.45 + 0.55 * Math.abs(Math.sin(now * 0.064 + bee.wingPhase))
         const wL = wingLeftRefs.current[i]
         const wR = wingRightRefs.current[i]
         if (wL) wL.setAttribute('ry', (3.6 * flap).toFixed(2))
