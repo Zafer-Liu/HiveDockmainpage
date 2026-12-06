@@ -1,0 +1,321 @@
+@import "tailwindcss";
+
+:root {
+  --font-display: 'Bricolage Grotesque', 'Noto Sans SC', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Manrope', 'Noto Sans SC', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Dark theme default — grounded in HiveDock Banner (deep espresso obsidian + honey amber) */
+  --bg-canvas: #0d0a06;
+  --bg-surface: #15100a;
+  --bg-elevated: #1d160e;
+  --bg-subtle: #241b11;
+  --bg-code: #110d08;
+
+  --ink-primary: #f6efe4;
+  --ink-secondary: #c2b5a3;
+  --ink-muted: #9c8f7d;
+
+  --border-hairline: rgba(245, 180, 72, 0.14);
+  --border-strong: rgba(245, 180, 72, 0.28);
+  --border-neutral: rgba(246, 239, 228, 0.09);
+
+  --accent: #f5a623;
+  --accent-bright: #ffbe3b;
+  --accent-ink: #160f05;
+  --accent-text: #f7b844;
+  --accent-soft: rgba(245, 166, 35, 0.13);
+  --accent-soft-hover: rgba(245, 166, 35, 0.22);
+
+  --status-green: #34d399;
+  --status-green-soft: rgba(52, 211, 153, 0.14);
+  --status-amber: #fbbf24;
+  --status-amber-soft: rgba(251, 191, 36, 0.15);
+  --status-red: #f87171;
+  --status-red-soft: rgba(248, 113, 113, 0.15);
+
+  --overlay-backdrop: rgba(8, 6, 3, 0.72);
+  --shadow-overlay: 0 24px 64px rgba(0, 0, 0, 0.56);
+  --hex-stroke: rgba(245, 166, 35, 0.07);
+}
+
+:root[data-theme='light'] {
+  --bg-canvas: #faf6ee;
+  --bg-surface: #ffffff;
+  --bg-elevated: #f3ede1;
+  --bg-subtle: #ebe2d2;
+  --bg-code: #f5efe4;
+
+  --ink-primary: #1a130b;
+  --ink-secondary: #524536;
+  --ink-muted: #6d5e4c;
+
+  --border-hairline: rgba(140, 88, 16, 0.16);
+  --border-strong: rgba(140, 88, 16, 0.34);
+  --border-neutral: rgba(26, 19, 11, 0.1);
+
+  --accent: #f29d18;
+  --accent-bright: #d98207;
+  --accent-ink: #1a130b;
+  --accent-text: #995200;
+  --accent-soft: rgba(217, 130, 7, 0.11);
+  --accent-soft-hover: rgba(217, 130, 7, 0.19);
+
+  --status-green: #047857;
+  --status-green-soft: rgba(4, 120, 87, 0.1);
+  --status-amber: #a15c00;
+  --status-amber-soft: rgba(161, 92, 0, 0.12);
+  --status-red: #b91c1c;
+  --status-red-soft: rgba(185, 28, 28, 0.1);
+
+  --overlay-backdrop: rgba(26, 19, 11, 0.44);
+  --shadow-overlay: 0 24px 56px rgba(26, 19, 11, 0.18);
+  --hex-stroke: rgba(161, 92, 0, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  caret-color: var(--accent);
+}
+
+::selection {
+  background-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+a {
+  text-underline-offset: 3px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-bright);
+  outline-offset: 2px;
+}
+
+/* Custom themed scrollbars */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-canvas);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+  border: 2px solid var(--bg-canvas);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.025em;
+}
+
+.font-mono-code {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle architectural honeycomb backdrop strictly for the hero dock stage */
+.hive-stage-bg {
+  background-image:
+    radial-gradient(ellipse 68% 58% at 72% 40%, rgba(245, 166, 35, 0.11), transparent 72%),
+    radial-gradient(ellipse 46% 42% at 15% 18%, rgba(245, 166, 35, 0.06), transparent 68%);
+}
+
+:root[data-theme='light'] .hive-stage-bg {
+  background-image:
+    radial-gradient(ellipse 68% 58% at 72% 40%, rgba(242, 157, 24, 0.14), transparent 72%),
+    radial-gradient(ellipse 46% 42% at 15% 18%, rgba(217, 130, 7, 0.08), transparent 68%);
+}
+
+.surface-panel {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: 14px;
+}
+
+.surface-elevated {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-neutral);
+  border-radius: 12px;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border-radius: 10px;
+  background-color: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1.2;
+  transition: background-color 140ms ease, transform 140ms ease;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-bright);
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 18px;
+  border-radius: 10px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  color: var(--ink-primary);
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.2;
+  transition: background-color 140ms ease, border-color 140ms ease;
+  cursor: pointer;
+}
+
+.btn-secondary:hover {
+  background-color: var(--bg-elevated);
+  border-color: var(--accent);
+}
+
+/* Pulse animation for active signal line in the interactive topology */
+@keyframes signalFlow {
+  from {
+    stroke-dashoffset: 36;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.signal-line-active {
+  stroke-dasharray: 6 6;
+  animation: signalFlow 1.2s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .signal-line-active {
+    animation: none;
+    stroke-dasharray: none;
+  }
+}
+
+/* Prose styling for migrated Help documentation */
+.doc-prose {
+  max-width: 72ch;
+  color: var(--ink-secondary);
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.doc-prose p {
+  margin: 0 0 14px;
+}
+
+.doc-prose p:last-child {
+  margin-bottom: 0;
+}
+
+.doc-prose strong {
+  color: var(--ink-primary);
+  font-weight: 650;
+}
+
+.doc-prose code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background-color: var(--bg-subtle);
+  color: var(--accent-text);
+  border: 1px solid var(--border-neutral);
+}
+
+.doc-prose ul,
+.doc-prose ol {
+  margin: 10px 0 16px;
+  padding-left: 22px;
+}
+
+.doc-prose li {
+  margin-bottom: 8px;
+}
+
+.doc-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+}
+
+.doc-prose th {
+  text-align: left;
+  padding: 10px 12px;
+  font-weight: 650;
+  color: var(--ink-primary);
+  background-color: var(--bg-elevated);
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.doc-prose td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border-neutral);
+  color: var(--ink-secondary);
+  vertical-align: top;
+}
+
+.doc-prose tr:last-child td {
+  border-bottom: 0;
+}
+
+.doc-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border-hairline);
+  border-radius: 10px;
+  margin: 16px 0;
+  background-color: var(--bg-code);
+}
+
+.doc-table-wrap table {
+  margin: 0;
+}
