@@ -466,7 +466,7 @@ export default function App() {
             {/* ── Supporting Ecosystem (Asymmetric Architectural Bento) ── */}
             <section id="ecosystem" className="scroll-mt-24 border-t border-[var(--border-hairline)] py-20 sm:py-24">
               <div className="page-shell">
-                <div className="max-w-3xl">
+                <div>
                   <h2 className="font-display text-3xl font-bold text-[var(--ink-primary)] sm:text-4xl">
                     {copy.ecosystem.title}
                   </h2>
@@ -603,7 +603,7 @@ export default function App() {
               <div className="page-shell">
                 <div className="surface-panel p-6 sm:p-9">
                   <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-                    <div className="max-w-3xl">
+                    <div className="min-w-0 flex-1">
                       <h2 className="font-display text-2xl font-bold text-[var(--ink-primary)] sm:text-3xl">
                         {copy.docs.title}
                       </h2>
@@ -687,7 +687,7 @@ export default function App() {
             <section id="install" className="scroll-mt-24 border-t border-[var(--border-hairline)] py-20 sm:py-24">
               <div className="page-shell">
                 <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-                  <div className="max-w-2xl">
+                  <div className="min-w-0 flex-1">
                     <h2 className="font-display text-3xl font-bold text-[var(--ink-primary)] sm:text-4xl">
                       {copy.install.title}
                     </h2>

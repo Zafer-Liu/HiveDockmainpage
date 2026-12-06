@@ -107,7 +107,7 @@ export function MechanismLab({ lang, onOpenDoc }: { lang: Lang; onOpenDoc: (docI
   return (
     <section id="mechanisms" className="scroll-mt-24 py-20 sm:py-24">
       <div className="page-shell">
-        <div className="max-w-3xl">
+        <div>
           <h2 className="font-display text-3xl font-bold text-[var(--ink-primary)] sm:text-4xl">
             {copy.title}
           </h2>

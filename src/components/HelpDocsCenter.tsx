@@ -153,7 +153,7 @@ export function HelpDocsCenter({
 
         {/* Header + Filter Bar */}
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-3xl">
+          <div className="min-w-0 flex-1">
             <h1 className="font-display text-3xl font-bold text-[var(--ink-primary)] sm:text-4xl">
               {copy.title}
             </h1>
@@ -451,7 +451,7 @@ export function HelpDocsCenter({
                   <h3 className="font-display text-xl font-bold text-[var(--ink-primary)]">
                     {copy.llmHeading}
                   </h3>
-                  <p className="mt-2.5 max-w-3xl text-sm leading-7 text-[var(--ink-secondary)]">
+                  <p className="mt-2.5 text-sm leading-7 text-[var(--ink-secondary)]">
                     {copy.llmDesc}
                   </p>
                 </div>
