@@ -118,7 +118,7 @@ export function DockTopology({ lang }: { lang: Lang }) {
               strokeWidth="1"
             />
             <image
-              href="./assets/logo.png"
+              href="/assets/logo.png"
               x="-22"
               y="-42"
               width="44"

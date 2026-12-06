@@ -1,9 +1,86 @@
 @import "tailwindcss";
 
+/* Commercial-free self-hosted fonts from D:\设计\2-免费商用字体合集 */
+@font-face {
+  font-family: 'Cabin';
+  src: url('/fonts/cabin-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Cabin';
+  src: url('/fonts/cabin-500.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Cabin';
+  src: url('/fonts/cabin-600.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Cabin';
+  src: url('/fonts/cabin-700.woff2') format('woff2');
+  font-weight: 700 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'TsangerYuYangT';
+  src: url('/fonts/tsanger-yuyang-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+2E80-9FFF, U+F900-FAFF, U+FE30-FE4F, U+FF00-FFEF, U+3000-303F;
+}
+@font-face {
+  font-family: 'TsangerYuYangT';
+  src: url('/fonts/tsanger-yuyang-500.woff2') format('woff2');
+  font-weight: 500 600;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+2E80-9FFF, U+F900-FAFF, U+FE30-FE4F, U+FF00-FFEF, U+3000-303F;
+}
+@font-face {
+  font-family: 'TsangerYuYangT';
+  src: url('/fonts/tsanger-yuyang-700.woff2') format('woff2');
+  font-weight: 700 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+2E80-9FFF, U+F900-FAFF, U+FE30-FE4F, U+FF00-FFEF, U+3000-303F;
+}
+
+@font-face {
+  font-family: 'IBMPlexMono';
+  src: url('/fonts/ibm-plex-mono-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'IBMPlexMono';
+  src: url('/fonts/ibm-plex-mono-500.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'IBMPlexMono';
+  src: url('/fonts/ibm-plex-mono-600.woff2') format('woff2');
+  font-weight: 600 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
-  --font-display: 'Bricolage Grotesque', 'Noto Sans SC', system-ui, -apple-system, sans-serif;
-  --font-sans: 'Manrope', 'Noto Sans SC', system-ui, -apple-system, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-display: 'Cabin', 'TsangerYuYangT', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Cabin', 'TsangerYuYangT', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBMPlexMono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   /* Dark theme default — grounded in HiveDock Banner (deep espresso obsidian + honey amber) */
   --bg-canvas: #0d0a06;
@@ -146,6 +223,12 @@ a {
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+/* Fluid screen-width shell with exact 5% margin on both sides */
+.page-shell {
+  width: 100%;
+  padding-inline: 5%;
 }
 
 /* Subtle architectural honeycomb backdrop strictly for the hero dock stage */

@@ -27,10 +27,12 @@ export function HelpDocsCenter({
   lang,
   selection,
   onSelect,
+  onBackHome,
 }: {
   lang: Lang
   selection: DocSelection
   onSelect: (next: DocSelection) => void
+  onBackHome: () => void
 }) {
   const copy = SITE_COPY[lang].docs
   const [query, setQuery] = useState('')
@@ -80,8 +82,9 @@ export function HelpDocsCenter({
   const nextTopic = activeIndex >= 0 && activeIndex < HELP_TOPICS.length - 1 ? HELP_TOPICS[activeIndex + 1] : null
 
   const copyAnchor = (id: string) => {
-    const url = `${window.location.origin}${window.location.pathname}#doc-${id}`
-    window.history.replaceState(null, '', `#doc-${id}`)
+    const path = `/docs/${id}`
+    const url = `${window.location.origin}${path}`
+    window.history.replaceState(null, '', path)
     void navigator.clipboard?.writeText(url).catch(() => {})
     setCopiedId(id)
     window.setTimeout(() => setCopiedId(cur => (cur === id ? null : cur)), 1800)
@@ -112,10 +115,7 @@ export function HelpDocsCenter({
               <li key={topic.id}>
                 <button
                   type="button"
-                  onClick={() => {
-                    onSelect({ kind: 'topic', id: topic.id })
-                    window.history.replaceState(null, '', `#doc-${topic.id}`)
-                  }}
+                  onClick={() => onSelect({ kind: 'topic', id: topic.id })}
                   aria-current={isSelected ? 'page' : undefined}
                   className={`flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-left text-[13px] leading-5 transition-colors cursor-pointer ${
                     isSelected
@@ -140,14 +140,23 @@ export function HelpDocsCenter({
     : []
 
   return (
-    <section id="docs" className="scroll-mt-24 border-t border-[var(--border-hairline)] py-20 sm:py-24">
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+    <section id="docs" className="min-h-[calc(100vh-11rem)] py-10 sm:py-14">
+      <div className="page-shell">
+        <button
+          type="button"
+          onClick={onBackHome}
+          className="mb-6 inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-neutral)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-semibold text-[var(--ink-secondary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--ink-primary)] cursor-pointer"
+        >
+          <ArrowLeft size={14} aria-hidden="true" />
+          <span>{lang === 'zh' ? '返回 HiveDock 主页' : 'Back to HiveDock Overview'}</span>
+        </button>
+
         {/* Header + Filter Bar */}
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-2xl">
-            <h2 className="font-display text-3xl font-bold text-[var(--ink-primary)] sm:text-4xl">
+          <div className="max-w-3xl">
+            <h1 className="font-display text-3xl font-bold text-[var(--ink-primary)] sm:text-4xl">
               {copy.title}
-            </h2>
+            </h1>
             <p className="mt-3.5 text-base leading-7 text-[var(--ink-secondary)]">
               {copy.subtitle}
             </p>
@@ -209,10 +218,7 @@ export function HelpDocsCenter({
                     <li>
                       <button
                         type="button"
-                        onClick={() => {
-                          onSelect({ kind: 'quickstart' })
-                          window.history.replaceState(null, '', '#doc-quickstart')
-                        }}
+                        onClick={() => onSelect({ kind: 'quickstart' })}
                         className={`flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left text-[13px] transition-colors cursor-pointer ${
                           selection.kind === 'quickstart'
                             ? 'bg-[var(--accent-soft)] font-semibold text-[var(--accent-text)]'
@@ -226,10 +232,7 @@ export function HelpDocsCenter({
                     <li>
                       <button
                         type="button"
-                        onClick={() => {
-                          onSelect({ kind: 'faq' })
-                          window.history.replaceState(null, '', '#doc-faq')
-                        }}
+                        onClick={() => onSelect({ kind: 'faq' })}
                         className={`flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left text-[13px] transition-colors cursor-pointer ${
                           selection.kind === 'faq'
                             ? 'bg-[var(--accent-soft)] font-semibold text-[var(--accent-text)]'
@@ -361,10 +364,7 @@ export function HelpDocsCenter({
                       {prevTopic ? (
                         <button
                           type="button"
-                          onClick={() => {
-                            onSelect({ kind: 'topic', id: prevTopic.id })
-                            window.history.replaceState(null, '', `#doc-${prevTopic.id}`)
-                          }}
+                          onClick={() => onSelect({ kind: 'topic', id: prevTopic.id })}
                           className="flex flex-col items-start rounded-xl border border-[var(--border-neutral)] bg-[var(--bg-elevated)] p-4 text-left transition-colors hover:border-[var(--accent)] cursor-pointer"
                         >
                           <span className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--ink-muted)]">
@@ -382,10 +382,7 @@ export function HelpDocsCenter({
                       {nextTopic && (
                         <button
                           type="button"
-                          onClick={() => {
-                            onSelect({ kind: 'topic', id: nextTopic.id })
-                            window.history.replaceState(null, '', `#doc-${nextTopic.id}`)
-                          }}
+                          onClick={() => onSelect({ kind: 'topic', id: nextTopic.id })}
                           className="flex flex-col items-end rounded-xl border border-[var(--border-neutral)] bg-[var(--bg-elevated)] p-4 text-right transition-colors hover:border-[var(--accent)] cursor-pointer"
                         >
                           <span className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--ink-muted)]">

@@ -91,22 +91,22 @@ export function MechanismLab({ lang, onOpenDoc }: { lang: Lang; onOpenDoc: (docI
 
   const gifMap: Record<LabTab, { src: string; alt: Record<Lang, string> }> = {
     memory: {
-      src: './assets/memory-system.gif',
+      src: '/assets/memory-system.gif',
       alt: { zh: 'HiveDock L0 到 L3 记忆流转动画演示', en: 'HiveDock L0 to L3 memory flow animation' },
     },
     mcp: {
-      src: './assets/mcp-system.gif',
+      src: '/assets/mcp-system.gif',
       alt: { zh: 'HiveDock MCP 统一目录分发与观测动画演示', en: 'HiveDock unified MCP distribution animation' },
     },
     skills: {
-      src: './assets/skill-system.gif',
+      src: '/assets/skill-system.gif',
       alt: { zh: 'HiveDock Skill 扫描发布装备动画演示', en: 'HiveDock Skill scan, publish, and equip animation' },
     },
   }
 
   return (
     <section id="mechanisms" className="scroll-mt-24 py-20 sm:py-24">
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+      <div className="page-shell">
         <div className="max-w-3xl">
           <h2 className="font-display text-3xl font-bold text-[var(--ink-primary)] sm:text-4xl">
             {copy.title}
