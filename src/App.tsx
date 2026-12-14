@@ -767,7 +767,7 @@ export default function App() {
                         </p>
                       </div>
                       <a
-                        href="https://88api.ai/sign-up?aff=VNNV"
+                        href="https://88api.net/sign-up?aff=VNNV"
                         target="_blank"
                         rel="noreferrer"
                         className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-[var(--accent-soft)] px-3 py-1.5 text-xs font-bold text-[var(--accent-text)] hover:bg-[var(--accent-soft-hover)]"
