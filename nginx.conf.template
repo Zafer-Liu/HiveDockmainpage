@@ -1,6 +1,14 @@
 server {
     listen ${PORT};
     listen [::]:${PORT};
+    server_name www.easysi.si;
+
+    return 301 https://easysi.si$request_uri;
+}
+
+server {
+    listen ${PORT};
+    listen [::]:${PORT};
     server_name _;
 
     root /usr/share/nginx/html;
