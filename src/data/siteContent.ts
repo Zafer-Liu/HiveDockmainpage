@@ -189,11 +189,11 @@ export const MEMORY_LAYERS: readonly MemoryLayerItem[] = [
     sampleTitle: { zh: '示例 L2 工作记忆（演示数据）', en: 'Illustrative L2 Working Memory (Demo)' },
     samplePayload: {
       zh: `## 近期工作重点（近 30 天）
-- 正在推进 HiveDock v1.3.1 品牌迁移与独立介绍主页建设。
+- 正在推进 HiveDock 品牌迁移与独立介绍主页建设。
 - 云保险库已支持 WebDAV、S3 与百度网盘的 L1 按设备镜像同步。
 - 本机开发环境使用 Rust stable + Node 20，前端测试端口避让 1420。`,
       en: `## Active Focus (Last 30 Days)
-- Shipping HiveDock v1.3.1 rebrand and standalone product homepage + docs hub.
+- Shipping HiveDock rebrand and standalone product homepage + docs hub.
 - Cloud Memory Vault now mirrors L1 records per device across WebDAV, S3, and Baidu Netdisk.
 - Local dev environment runs Rust stable + Node 20; dev server reserves port 1420.`,
     },
@@ -360,7 +360,7 @@ export const SITE_COPY = {
       title: '为电脑上的每个 AI 编程 Agent，装上同一份大脑与装备坞',
       subtitle:
         '基于 Tauri 2 + React 19 + Rust 的本地优先桌面应用。只需配置一次，即可让 Claude Code、Codex、DeepSeek、Kimi、Copilot 等 10+ 客户端共享同一份分层记忆、Skill 库与 MCP 服务——Prompt 与工具内容绝不离机。',
-      downloadCta: '下载 HiveDock v1.3.1',
+      downloadCta: '下载 HiveDock',
       docsCta: '阅读帮助文档（15 篇）',
       githubCta: 'GitHub 仓库',
       trustLocal: '100% 本地优先 · 数据存本机 SQLite',
@@ -440,7 +440,7 @@ export const SITE_COPY = {
     install: {
       title: '下载 HiveDock，或从源码构建',
       subtitle: '原生命名包开箱即用，Windows / macOS / Linux 三端同等优先级支持。',
-      downloadBtn: '前往 GitHub Releases 下载',
+      downloadBtn: '前往 GitHub 下载最新版',
       sourceTitle: '从源码构建（Node.js ≥ 18 · Rust stable · Tauri 2）',
       copyCmd: '复制命令',
       copiedCmd: '已复制',
@@ -474,7 +474,7 @@ export const SITE_COPY = {
       title: 'One shared brain & loadout for all your AI coding agents',
       subtitle:
         'A local-first desktop dock built with Tauri 2, React 19, and Rust. Configure once so Claude Code, Codex, DeepSeek, Kimi, Copilot, and 10+ clients share the same layered memory, Skill library, and MCP hub — prompts and tool outputs never leave your machine.',
-      downloadCta: 'Download HiveDock v1.3.1',
+      downloadCta: 'Download HiveDock',
       docsCta: 'Read Help Docs (15 Guides)',
       githubCta: 'GitHub Repo',
       trustLocal: '100% Local-first · Local SQLite ledger',
@@ -554,7 +554,7 @@ export const SITE_COPY = {
     install: {
       title: 'Download HiveDock or build from source',
       subtitle: 'Native Tauri 2 binaries shipped with equal priority across Windows, macOS, and Linux.',
-      downloadBtn: 'Download from GitHub Releases',
+      downloadBtn: 'Download Latest on GitHub',
       sourceTitle: 'Build from source (Node.js ≥ 18 · Rust stable · Tauri 2)',
       copyCmd: 'Copy commands',
       copiedCmd: 'Copied',

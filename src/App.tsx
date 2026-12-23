@@ -34,6 +34,8 @@ import { MechanismLab } from './components/MechanismLab'
 import { HelpDocsCenter, type DocSelection } from './components/HelpDocsCenter'
 import { CommandSearch } from './components/CommandSearch'
 
+const LATEST_RELEASE_URL = 'https://github.com/Zafer-Liu/hivedock/releases/latest'
+
 const BUILD_COMMANDS = `git clone https://github.com/Zafer-Liu/hivedock.git
 cd hivedock
 npm install && cd frontend && npm install && cd ..
@@ -398,11 +400,9 @@ export default function App() {
 
                   <div className="mt-7 flex flex-wrap items-center gap-3">
                     <a
-                      href="/#install"
-                      onClick={e => {
-                        e.preventDefault()
-                        navigateHome('install')
-                      }}
+                      href={LATEST_RELEASE_URL}
+                      target="_blank"
+                      rel="noreferrer"
                       className="btn-primary"
                     >
                       <Download size={16} aria-hidden="true" />
@@ -696,7 +696,7 @@ export default function App() {
                     </p>
                   </div>
                   <a
-                    href="https://github.com/Zafer-Liu/hivedock/releases"
+                    href={LATEST_RELEASE_URL}
                     target="_blank"
                     rel="noreferrer"
                     className="btn-primary shrink-0"
@@ -713,7 +713,7 @@ export default function App() {
                       {PLATFORMS.map(item => (
                         <a
                           key={item.os}
-                          href="https://github.com/Zafer-Liu/hivedock/releases"
+                          href={LATEST_RELEASE_URL}
                           target="_blank"
                           rel="noreferrer"
                           className="group flex items-center justify-between gap-4 py-3.5 first:pt-1 last:pb-1"
@@ -791,8 +791,7 @@ export default function App() {
             <img src="/assets/logo.png" alt="HiveDock" className="h-7 w-7 shrink-0 object-contain" />
             <div>
               <p className="font-display text-sm font-bold text-[var(--ink-primary)]">
-                Hive<span className="text-[var(--accent-text)]">Dock</span>{' '}
-                <span className="font-mono-code text-xs font-normal text-[var(--ink-muted)]">v1.3.1</span>
+                Hive<span className="text-[var(--accent-text)]">Dock</span>
               </p>
               <p className="text-xs text-[var(--ink-secondary)]">{copy.footer.tagline}</p>
             </div>
