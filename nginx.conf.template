@@ -1,15 +1,7 @@
 server {
-    listen ${PORT};
-    listen [::]:${PORT};
-    server_name www.easysi.si;
-
-    return 301 https://easysi.si$request_uri;
-}
-
-server {
-    listen ${PORT};
-    listen [::]:${PORT};
-    server_name _;
+    listen ${PORT} default_server;
+    listen [::]:${PORT} default_server;
+    server_name easysi.si _;
 
     root /usr/share/nginx/html;
     index index.html;
@@ -43,4 +35,12 @@ server {
     location / {
         try_files $uri $uri/ /index.html;
     }
+}
+
+server {
+    listen ${PORT};
+    listen [::]:${PORT};
+    server_name www.easysi.si;
+
+    return 301 https://easysi.si$request_uri;
 }
