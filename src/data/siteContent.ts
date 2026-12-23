@@ -361,7 +361,7 @@ export const SITE_COPY = {
       subtitle:
         '基于 Tauri 2 + React 19 + Rust 的本地优先桌面应用。只需配置一次，即可让 Claude Code、Codex、DeepSeek、Kimi、Copilot 等 10+ 客户端共享同一份分层记忆、Skill 库与 MCP 服务——Prompt 与工具内容绝不离机。',
       downloadCta: '下载 HiveDock',
-      docsCta: '阅读帮助文档（15 篇）',
+      docsCta: '阅读帮助文档',
       githubCta: 'GitHub 仓库',
       trustLocal: '100% 本地优先 · 数据存本机 SQLite',
       trustLicense: 'Apache 2.0 开源 · Windows / macOS / Linux',
@@ -475,7 +475,7 @@ export const SITE_COPY = {
       subtitle:
         'A local-first desktop dock built with Tauri 2, React 19, and Rust. Configure once so Claude Code, Codex, DeepSeek, Kimi, Copilot, and 10+ clients share the same layered memory, Skill library, and MCP hub — prompts and tool outputs never leave your machine.',
       downloadCta: 'Download HiveDock',
-      docsCta: 'Read Help Docs (15 Guides)',
+      docsCta: 'Read Help Docs',
       githubCta: 'GitHub Repo',
       trustLocal: '100% Local-first · Local SQLite ledger',
       trustLicense: 'Apache 2.0 Open Source · Windows / macOS / Linux',
